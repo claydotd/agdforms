@@ -17,7 +17,9 @@ publish_mode: simple
 media_folder: public/images
 public_folder: /images
 
-# To add a page: create src/content/pages/<slug>.md, copy a files entry below, sync to agdforms.
+# Each site page is its own folder collection (Home, About, …). Owners add
+# content blocks there. To register a new page: pages.yml + content/<slug>/ +
+# a folder collection below, then sync to agdforms.
 
 collections:
   - name: settings
@@ -29,6 +31,7 @@ collections:
         fields:
           - { label: Site name, name: siteName, widget: string, hint: "Browser tab title base" }
           - { label: Brand label, name: brandLabel, widget: string }
+          - { label: Brand divider, name: brandDivider, widget: string, default: "|", hint: "Character(s) between brand label and tagline in the header (e.g. | · —)" }
           - { label: Brand tagline, name: brandTagline, widget: string }
           - { label: Registration label, name: registrationLabel, widget: string, hint: "Label shown before the footer registration value (leave value blank to hide)" }
           - { label: Contact form title, name: formTitle, widget: string, hint: "Accessible title for the embedded enquiry form" }
@@ -47,109 +50,142 @@ collections:
                 fields:
                   - { label: Label, name: label, widget: string }
                   - { label: URL, name: href, widget: string, hint: "Use /about for internal pages" }
-              - { label: Show credit, name: showCredit, widget: boolean, default: true }
-              - { label: Credit prefix, name: creditPrefix, widget: string, required: false }
-              - { label: Credit label, name: creditLabel, widget: string, required: false }
-              - { label: Credit URL, name: creditHref, widget: string, required: false }
-
-  - name: pages
-    label: Pages
-    description: >-
-      Fixed site pages. Layout picks how the three writing slots are distributed.
-      Shorter layouts use slots from column 1 upward. New pages are added in the
-      repo (markdown file + this config), not via New Page in the CMS.
+  - name: page_settings
+    label: Page settings
     files:
-      - file: src/content/pages/home.md
-        name: home
-        label: Home
+      - file: src/content/pages.yml
+        name: pages
+        label: Pages
         fields:
-          - { label: Title, name: title, widget: string }
-          - { label: Nav order, name: nav_order, widget: number, value_type: int, default: 10, hint: "Lower numbers appear first in the nav" }
-          - { label: Show in navigation, name: show_in_nav, widget: boolean, default: true }
-          - { label: Show contact form, name: show_contact_form, widget: boolean, default: false, hint: "Embeds the agdforms contact form under the columns" }
-          - label: Layout
-            name: layout
-            widget: select
-            default: "1"
-            options:
-              - { label: "1", value: "1" }
-              - { label: "1/2 1/2", value: "1/2 1/2" }
-              - { label: "1/3 2/3", value: "1/3 2/3" }
-              - { label: "2/3 1/3", value: "2/3 1/3" }
-              - { label: "1/3 1/3 1/3", value: "1/3 1/3 1/3" }
-            hint: "How the writing slots are distributed across columns"
-          - { label: Column 1, name: column_1, widget: markdown, required: false }
-          - { label: Column 2, name: column_2, widget: markdown, required: false }
-          - { label: Column 3, name: column_3, widget: markdown, required: false }
-      - file: src/content/pages/about.md
-        name: about
-        label: About
-        fields:
-          - { label: Title, name: title, widget: string }
-          - { label: Nav order, name: nav_order, widget: number, value_type: int, default: 10, hint: "Lower numbers appear first in the nav" }
-          - { label: Show in navigation, name: show_in_nav, widget: boolean, default: true }
-          - { label: Show contact form, name: show_contact_form, widget: boolean, default: false, hint: "Embeds the agdforms contact form under the columns" }
-          - label: Layout
-            name: layout
-            widget: select
-            default: "1"
-            options:
-              - { label: "1", value: "1" }
-              - { label: "1/2 1/2", value: "1/2 1/2" }
-              - { label: "1/3 2/3", value: "1/3 2/3" }
-              - { label: "2/3 1/3", value: "2/3 1/3" }
-              - { label: "1/3 1/3 1/3", value: "1/3 1/3 1/3" }
-            hint: "How the writing slots are distributed across columns"
-          - { label: Column 1, name: column_1, widget: markdown, required: false }
-          - { label: Column 2, name: column_2, widget: markdown, required: false }
-          - { label: Column 3, name: column_3, widget: markdown, required: false }
-      - file: src/content/pages/contact.md
-        name: contact
-        label: Contact
-        fields:
-          - { label: Title, name: title, widget: string }
-          - { label: Nav order, name: nav_order, widget: number, value_type: int, default: 10, hint: "Lower numbers appear first in the nav" }
-          - { label: Show in navigation, name: show_in_nav, widget: boolean, default: true }
-          - { label: Show contact form, name: show_contact_form, widget: boolean, default: false, hint: "Embeds the agdforms contact form under the columns" }
-          - label: Layout
-            name: layout
-            widget: select
-            default: "1"
-            options:
-              - { label: "1", value: "1" }
-              - { label: "1/2 1/2", value: "1/2 1/2" }
-              - { label: "1/3 2/3", value: "1/3 2/3" }
-              - { label: "2/3 1/3", value: "2/3 1/3" }
-              - { label: "1/3 1/3 1/3", value: "1/3 1/3 1/3" }
-            hint: "How the writing slots are distributed across columns"
-          - { label: Column 1, name: column_1, widget: markdown, required: false }
-          - { label: Column 2, name: column_2, widget: markdown, required: false }
-          - { label: Column 3, name: column_3, widget: markdown, required: false }
-      - file: src/content/pages/blog.md
-        name: blog
-        label: Blog
-        fields:
-          - { label: Title, name: title, widget: string }
-          - { label: Nav order, name: nav_order, widget: number, value_type: int, default: 10, hint: "Lower numbers appear first in the nav" }
-          - { label: Show in navigation, name: show_in_nav, widget: boolean, default: true }
-          - { label: Show contact form, name: show_contact_form, widget: boolean, default: false, hint: "Embeds the agdforms contact form under the columns" }
-          - label: Layout
-            name: layout
-            widget: select
-            default: "1"
-            options:
-              - { label: "1", value: "1" }
-              - { label: "1/2 1/2", value: "1/2 1/2" }
-              - { label: "1/3 2/3", value: "1/3 2/3" }
-              - { label: "2/3 1/3", value: "2/3 1/3" }
-              - { label: "1/3 1/3 1/3", value: "1/3 1/3 1/3" }
-            hint: "How the writing slots are distributed across columns"
-          - { label: Column 1, name: column_1, widget: markdown, required: false }
-          - { label: Column 2, name: column_2, widget: markdown, required: false }
-          - { label: Column 3, name: column_3, widget: markdown, required: false }
+          - label: Pages
+            name: pages
+            widget: list
+            summary: "{{title}} ({{slug}})"
+            fields:
+              - { label: Slug, name: slug, widget: string, hint: "Must match the content folder and Decap collection (e.g. about → src/content/about/)" }
+              - { label: Title, name: title, widget: string }
+              - { label: Nav order, name: nav_order, widget: number, value_type: int, default: 10, hint: "Lower numbers appear first in the nav" }
+              - { label: Show in navigation, name: show_in_nav, widget: boolean, default: true }
+              - { label: Show contact form, name: show_contact_form, widget: boolean, default: false, hint: "Embeds the agdforms contact form under the page blocks" }
 
-  - name: blog
-    label: Blog
+  - name: home
+    label: Home
+    label_singular: Home block
+    description: Content blocks for the home page. Add as many as you need; each has a layout and three writing columns.
+    folder: src/content/home
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}} | {{layout}}"
+    sortable_fields: ["order", "title"]
+    fields:
+      - { label: Title, name: title, widget: string, hint: "Label in the CMS list (not shown on the site)" }
+      - { label: Order, name: order, widget: number, value_type: int, default: 10, hint: "Lower numbers appear first on the page" }
+      - label: Layout
+        name: layout
+        widget: select
+        default: "1"
+        options:
+          - { label: "1", value: "1" }
+          - { label: "1/2 1/2", value: "1/2 1/2" }
+          - { label: "1/3 2/3", value: "1/3 2/3" }
+          - { label: "2/3 1/3", value: "2/3 1/3" }
+          - { label: "1/3 1/3 1/3", value: "1/3 1/3 1/3" }
+        hint: "How the writing slots are distributed. Shorter layouts use columns from 1 upward."
+      - { label: Column 1, name: column_1, widget: markdown, required: false }
+      - { label: Column 2, name: column_2, widget: markdown, required: false }
+      - { label: Column 3, name: column_3, widget: markdown, required: false }
+
+  - name: about
+    label: About
+    label_singular: About block
+    description: Content blocks for the about page. Add as many as you need; each has a layout and three writing columns.
+    folder: src/content/about
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}} | {{layout}}"
+    sortable_fields: ["order", "title"]
+    fields:
+      - { label: Title, name: title, widget: string, hint: "Label in the CMS list (not shown on the site)" }
+      - { label: Order, name: order, widget: number, value_type: int, default: 10, hint: "Lower numbers appear first on the page" }
+      - label: Layout
+        name: layout
+        widget: select
+        default: "1"
+        options:
+          - { label: "1", value: "1" }
+          - { label: "1/2 1/2", value: "1/2 1/2" }
+          - { label: "1/3 2/3", value: "1/3 2/3" }
+          - { label: "2/3 1/3", value: "2/3 1/3" }
+          - { label: "1/3 1/3 1/3", value: "1/3 1/3 1/3" }
+        hint: "How the writing slots are distributed. Shorter layouts use columns from 1 upward."
+      - { label: Column 1, name: column_1, widget: markdown, required: false }
+      - { label: Column 2, name: column_2, widget: markdown, required: false }
+      - { label: Column 3, name: column_3, widget: markdown, required: false }
+
+  - name: contact
+    label: Contact
+    label_singular: Contact block
+    description: Content blocks for the contact page. Add as many as you need; each has a layout and three writing columns.
+    folder: src/content/contact
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}} | {{layout}}"
+    sortable_fields: ["order", "title"]
+    fields:
+      - { label: Title, name: title, widget: string, hint: "Label in the CMS list (not shown on the site)" }
+      - { label: Order, name: order, widget: number, value_type: int, default: 10, hint: "Lower numbers appear first on the page" }
+      - label: Layout
+        name: layout
+        widget: select
+        default: "1"
+        options:
+          - { label: "1", value: "1" }
+          - { label: "1/2 1/2", value: "1/2 1/2" }
+          - { label: "1/3 2/3", value: "1/3 2/3" }
+          - { label: "2/3 1/3", value: "2/3 1/3" }
+          - { label: "1/3 1/3 1/3", value: "1/3 1/3 1/3" }
+        hint: "How the writing slots are distributed. Shorter layouts use columns from 1 upward."
+      - { label: Column 1, name: column_1, widget: markdown, required: false }
+      - { label: Column 2, name: column_2, widget: markdown, required: false }
+      - { label: Column 3, name: column_3, widget: markdown, required: false }
+
+  - name: blog_page
+    label: Blog page
+    label_singular: Blog page block
+    description: Intro / content blocks above the blog post list. Posts themselves are under Blog posts.
+    folder: src/content/blog
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}} | {{layout}}"
+    sortable_fields: ["order", "title"]
+    fields:
+      - { label: Title, name: title, widget: string, hint: "Label in the CMS list (not shown on the site)" }
+      - { label: Order, name: order, widget: number, value_type: int, default: 10, hint: "Lower numbers appear first on the page" }
+      - label: Layout
+        name: layout
+        widget: select
+        default: "1"
+        options:
+          - { label: "1", value: "1" }
+          - { label: "1/2 1/2", value: "1/2 1/2" }
+          - { label: "1/3 2/3", value: "1/3 2/3" }
+          - { label: "2/3 1/3", value: "2/3 1/3" }
+          - { label: "1/3 1/3 1/3", value: "1/3 1/3 1/3" }
+        hint: "How the writing slots are distributed. Shorter layouts use columns from 1 upward."
+      - { label: Column 1, name: column_1, widget: markdown, required: false }
+      - { label: Column 2, name: column_2, widget: markdown, required: false }
+      - { label: Column 3, name: column_3, widget: markdown, required: false }
+
+  - name: blog_posts
+    label: Blog posts
     label_singular: Blog post
     description: >-
       Blog posts listed on the Blog page. Create new posts here; they appear at /blog.
