@@ -1,0 +1,74 @@
+# Decap CMS — canonical copy lives in this repo.
+# Mirror to agdforms/agdghpagestemplate-cms/config.yml when collections change:
+#   cp public/admin/config.yml ../agdforms/agdghpagestemplate-cms/config.yml
+#
+# Live UI is hosted on agdforms so Netlify GitHub OAuth can complete:
+#   https://agdforms.netlify.app/agdghpagestemplate-cms/
+
+backend:
+  name: github
+  repo: claydotd/agdghpagestemplate
+  branch: main
+  site_domain: agdforms.netlify.app
+
+site_url: https://agdforms.netlify.app/agdghpagestemplate-cms/
+
+publish_mode: simple
+media_folder: public/images
+public_folder: /images
+
+collections:
+  - name: settings
+    label: Site settings
+    files:
+      - file: src/content/settings.yml
+        name: settings
+        label: Brand & footer
+        fields:
+          - { label: Site name, name: siteName, widget: string, hint: "Browser tab title base" }
+          - { label: Brand label, name: brandLabel, widget: string }
+          - { label: Brand tagline, name: brandTagline, widget: string }
+          - { label: Registration label, name: registrationLabel, widget: string, hint: "Label shown before the footer registration value (leave value blank to hide)" }
+          - { label: Contact form title, name: formTitle, widget: string, hint: "Accessible title for the embedded enquiry form" }
+          - label: Footer
+            name: footer
+            widget: object
+            fields:
+              - { label: Copyright name, name: copyrightName, widget: string }
+              - { label: Email, name: email, widget: string, required: false }
+              - { label: Registration value, name: registration, widget: string, required: false }
+              - label: Links
+                name: links
+                widget: list
+                required: false
+                summary: "{{label}} → {{href}}"
+                fields:
+                  - { label: Label, name: label, widget: string }
+                  - { label: URL, name: href, widget: string, hint: "Use /about for internal pages" }
+              - { label: Show credit, name: showCredit, widget: boolean, default: true }
+              - { label: Credit prefix, name: creditPrefix, widget: string, required: false }
+              - { label: Credit label, name: creditLabel, widget: string, required: false }
+              - { label: Credit URL, name: creditHref, widget: string, required: false }
+
+  - name: pages
+    label: Pages
+    label_singular: Page
+    description: >-
+      Site pages. Use New Page to add routes. Toggle Show in navigation and set
+      Nav order to control the header. Enable Show contact form to embed the
+      agdforms enquiry form on that page.
+    folder: src/content/pages
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    sortable_fields: ["title", "nav_order"]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Nav order, name: nav_order, widget: number, value_type: int, default: 10, hint: "Lower numbers appear first in the nav" }
+      - { label: Show in navigation, name: show_in_nav, widget: boolean, default: true }
+      - { label: Show contact form, name: show_contact_form, widget: boolean, default: false, hint: "Embeds the agdforms contact form under the page body" }
+      - { label: Show page image, name: show_image, widget: boolean, default: false }
+      - { label: Page image, name: image, widget: image, required: false }
+      - { label: Body, name: body, widget: markdown }

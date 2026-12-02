@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact</title>
+    <meta name="robots" content="noindex" />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: transparent;
+      }
+
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .is-hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Netlify form detection stub (same fields as the visible form). -->
+    <form name="agdghpagestemplate-contact" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="tel" name="phone" />
+      <textarea name="message"></textarea>
+    </form>
+
+    <div id="success" class="enquiry-form enquiry-form--success is-hidden" role="status">
+      <h2>Message sent</h2>
+      <p>Thanks for getting in touch. I’ll reply as soon as I can.</p>
+      <button type="button" class="enquiry-form__submit" id="send-another">
+        Send another message
+      </button>
+    </div>
+
+    <form
+      id="enquiry-form"
+      class="enquiry-form"
+      name="agdghpagestemplate-contact"
+      method="POST"
+      data-netlify="true"
+      data-netlify-honeypot="bot-field"
+      netlify
+    >
+      <input type="hidden" name="form-name" value="agdghpagestemplate-contact" />
+      <p class="visually-hidden">
+        <label>
+          Don’t fill this out if you’re human:
+          <input name="bot-field" tabindex="-1" autocomplete="off" />
+        </label>
+      </p>
+
+      <h2>Contact us</h2>
+      <p class="enquiry-form__lede">
+        Send a message and I’ll get back to you as soon as I can.
+      </p>
+
+      <div class="enquiry-form__field">
+        <label for="enquiry-name">Name</label>
+        <input id="enquiry-name" name="name" type="text" autocomplete="name" required />
+      </div>
+
+      <div class="enquiry-form__field">
+        <label for="enquiry-email">Email</label>
+        <input id="enquiry-email" name="email" type="email" autocomplete="email" required />
+      </div>
+
+      <div class="enquiry-form__field">
+        <label for="enquiry-phone">
+          Phone <span class="enquiry-form__optional">(optional)</span>
+        </label>
+        <input id="enquiry-phone" name="phone" type="tel" autocomplete="tel" />
+      </div>
+
+      <div class="enquiry-form__field">
+        <label for="enquiry-message">Message</label>
+        <textarea
+          id="enquiry-message"
+          name="message"
+          rows="5"
+          required
+          placeholder="Write your message here."
+        ></textarea>
+      </div>
+
+      <p id="form-error" class="enquiry-form__error is-hidden" role="alert"></p>
+
+      <button class="enquiry-form__submit" type="submit" id="submit-button">Send message</button>
+    </form>
+
+    <script src="../shared/embed.js"></script>
+    <script src="./form.js" defer></script>
+  </body>
+</html>
